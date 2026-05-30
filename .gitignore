@@ -1,0 +1,32 @@
+# Artefactos generados por las skills durante ejecución
+# (anclados a la raíz para no matchear skills/nikto-web/ etc.)
+/recon-*/
+/nikto-2*/
+/nuclei-2*/
+/report-*/
+recon-20*/
+nikto-20*/
+nuclei-20*/
+report-20*/
+
+# Sesiones del agente
+sessions/
+
+# Archivos crudos típicos
+*.nmap
+*.xml
+*.gnmap
+*.jsonl
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Credenciales / secretos (por si acaso)
+*.env
+*.key
+*.pem
+auth-profiles.json

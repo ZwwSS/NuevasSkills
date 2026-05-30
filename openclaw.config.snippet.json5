@@ -1,0 +1,58 @@
+// Fragmento para añadir a ~/.openclaw/openclaw.json
+// (o al archivo en $OPENCLAW_CONFIG_PATH)
+//
+// Si ya tienes la sección `agents.list`, añade este objeto al array.
+// Si no, copia toda la sección `agents`.
+
+{
+  agents: {
+    defaults: {
+      // skills compartidos entre todos los agentes (opcional)
+      skills: []
+    },
+    list: [
+      {
+        id: "pentest",
+        name: "Pentest Agent",
+        workspace: "~/.openclaw/workspaces/pentest",
+        agentDir: "~/.openclaw/agents/pentest/agent",
+
+        // Recomendado: Claude Sonnet 4.5
+        //   - Tool use fiable (crítico: hace 5-15 llamadas a Bash por escaneo)
+        //   - Instruction following estricto (respeta reglas de seguridad)
+        //   - Coste razonable (~céntimos por sesión completa)
+        // Alternativas:
+        //   - "anthropic/claude-haiku-4.5"     → 5x más barato, suficiente para skills mecánicas
+        //   - "google/gemini-2.5-pro"          → contexto enorme, algo más laxo con reglas
+        //   - "deepseek/deepseek-chat-v3"      → muy barato, tool use más frágil
+        //   - "qwen/qwen3.7-max"               → barato, multilingüe, probar safety filters
+        model: "anthropic/claude-sonnet-4.5",
+        default: false,
+
+        identity: {
+          name: "Pentest",
+          description: "Agente de reconocimiento y auditoría con Nmap, Nikto y Nuclei en cascada."
+        },
+
+        // Las 3 skills cargadas en un solo agente.
+        // El agente decide cuál usar según la solicitud del operador.
+        skills: [
+          "nmap-recon",
+          "nikto-web",
+          "nuclei-vuln"
+        ],
+
+        // Tools permitidas:
+        //   Bash  → ejecutar nmap, nikto, nuclei, jq, etc.
+        //   Read  → leer artefactos previos (cross-reference entre skills)
+        //   Write → guardar artefactos y reportes
+        //   Grep  → filtrar output crudo antes de leerlo (eficiencia tokens)
+        //   Glob  → encontrar artefactos de skills previas (cross-reference)
+        tools: {
+          allow: ["Bash", "Read", "Write", "Grep", "Glob"],
+          deny: []
+        }
+      }
+    ]
+  }
+}
